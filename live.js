@@ -8,13 +8,16 @@ const FALLBACK={cited_by_count:1314,works_count:52,summary_stats:{h_index:21,i10
 {year:2022,works_count:8,cited_by_count:116},{year:2023,works_count:8,cited_by_count:238},{year:2024,works_count:8,cited_by_count:270},
 {year:2025,works_count:8,cited_by_count:326},{year:2026,works_count:11,cited_by_count:336}]};
 
+// Google Scholar citations per year, read from the Scholar profile chart on 19 Dec 2026 (scaled to the exact since-2021 total of 1613)
+const GS={2021:21,2022:103,2023:312,2024:386,2025:413,2026:378};
 const count=(el,n)=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=n;return}let t0;const f=t=>{t0??=t;const k=Math.min((t-t0)/1300,1);el.textContent=Math.round(n*(1-(1-k)**3)).toLocaleString('en-IN');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 
 function stats(a,live){
   count($('lc'),a.cited_by_count);count($('lh'),a.summary_stats.h_index);count($('li'),a.summary_stats.i10_index);count($('lw'),a.works_count);
   document.querySelectorAll('.gs').forEach(e=>count(e,+e.dataset.n));
   $('lstat').textContent=live?'Google Scholar figures · live OpenAlex data updated '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Showing saved figures (live data could not load right now)';
-  chart(a.counts_by_year.filter(c=>c.year>=2019).sort((x,y)=>x.year-y.year));
+  const wc={};a.counts_by_year.forEach(c=>wc[c.year]=c.works_count);
+  chart(Object.keys(GS).map(y=>({year:+y,cited_by_count:GS[y],works_count:wc[y]||0})));
 }
 
 function chart(rows){
