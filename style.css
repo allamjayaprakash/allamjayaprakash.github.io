@@ -410,3 +410,17 @@ footer{background:#eef3fb!important;color:#4a5878!important;border-top:1px solid
 .rmp .tg[style*="var(--navy)"]{background:#1a66d9!important}
 
 .cgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.cc b{font-size:clamp(15px,1.6vw,18px);overflow-wrap:normal;word-break:normal}
+
+/* ===== unified background (matches Patents page) ===== */
+body{background:#f7f9fd!important}
+section,section:nth-of-type(even),#rmap,#contact,#aff,#explore,.news,.feat,.pn,.tabbar{background:#f7f9fd!important}
+.hero{background:linear-gradient(135deg,#e8f1ff,#f7f9fd)!important}
+.phero{background:linear-gradient(135deg,#e8f1ff,#f7f9fd)!important}
+.cta2{background:linear-gradient(135deg,#e8f1ff,#f7f9fd)!important;border-top:0}
+footer{background:#f7f9fd!important;border-top:1px solid #e3e9f5!important}
+.tabbar{border-bottom:1px solid #e3e9f5}
+.stats div,.card,.explore a,.affs span,.live div,.pn a,.cc,.kf,.rmp,.yrs,#rel{background:#f7f9fd!important;border:1px solid #e1e8f4!important}
+.areas div{background:#f7f9fd!important}
+.stats div{box-shadow:0 10px 28px rgba(11,42,102,.07)!important}
+.rmsvg,#three{background:linear-gradient(135deg,#eef4ff,#f7f9fd)!important}
+section+section{border-top:1px solid #eef2f9}
