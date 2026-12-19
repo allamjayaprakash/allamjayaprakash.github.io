@@ -82,6 +82,7 @@ const P=[
 ['b','A system for automatic cardiac arrhythmia recognition using electrocardiogram signal','Bioelectronics and Medical Devices (Elsevier), 2019'],
 ['b','Patient-Specific ECG Beat Classification using EMD and Deep Learning','Advanced Methods in Biomedical Signal Processing and Analysis (Elsevier), accepted'],
 ['b','Empirical Wavelet Transform and Deep Learning based Technique for ECG Beat Detection','Advanced Methods in Biomedical Signal Processing and Analysis (Elsevier), accepted']];
+window.PUBS=P;
 const ol=$('pubs'),btns=[...document.querySelectorAll('.pubbar button')];
 const show=k=>{ol.innerHTML=P.filter(p=>k=='all'||p[0]==k).map(p=>`<li><b>${esc(p[1])}</b><span>${esc(p[2])}</span></li>`).join('');btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k))};
 btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));show('all');
