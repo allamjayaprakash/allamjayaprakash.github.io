@@ -66,4 +66,47 @@ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=M
 for(const p of P){const near=Math.hypot(p.x-mx,p.y-my)<160;g.fillStyle=near?'rgba(255,90,120,.95)':'rgba(200,215,255,.8)';g.beginPath();g.arc(p.x,p.y,near?p.r+1:p.r,0,7);g.fill()}
 requestAnimationFrame(draw)}
 requestAnimationFrame(draw)}
+
+// interactive research map
+if(document.getElementById('rmap-svg')){
+const svg=$('rmap-svg'),PUB=window.PUBS||[],panel=$('rmp'),NS='http://www.w3.org/2000/svg';
+const A=[
+{n:'Biomedical\nsignal AI',t:'Biomedical signal AI',c:'#5aa9ff',k:'ECG|PPG|EEG|GSR|glucose|blood pressure|arrhythmia|seizure|respiration|apnea|drowsiness|cardiac|myocardial|Holter',d:'Deep learning that reads the body’s signals (heartbeats, pulse, brain waves and skin response) to detect disease and monitor health continuously.',p:'Patents on non-invasive glucose monitoring (US, UAE) and mobile cardiac monitoring (India).',L:[['ECG classification','ECG|arrhythmia|cardiac|myocardial|Holter'],['Blood glucose (PPG)','glucose'],['Cuffless blood pressure','blood pressure'],['EEG, sleep & seizures','EEG|apnea|drowsiness|seizure'],['Contactless respiration','respiration']]},
+{n:'Medical\nimaging',t:'Medical imaging',c:'#7ee2c8',k:'breast|kidney|tumour|polyp|malaria|COVID|histopath|CT images|pathology',d:'AI that reads medical images (pathology slides, CT scans and microscope images) to support earlier, more accurate diagnosis.',p:'Hybrid CNN, attention and GAN models evaluated at patient level for clinical reliability.',L:[['Breast cancer','breast'],['Kidney stones (CT)','kidney'],['Brain tumours','tumour'],['Colorectal polyps','polyp'],['Malaria & COVID-19','malaria|COVID']]},
+{n:'Edge &\nexplainable AI',t:'Edge & explainable AI',c:'#ffc857',k:'edge|lightweight|light weight|explainable|transparent|real-time|IoT|hardware',d:'Small, fast and transparent models that run on wearables and phones in real time, and show clinicians why they made a decision.',p:'Hardware-aware CNNs with Bayesian optimisation for resource-constrained devices.',L:[['Lightweight models','lightweight|light weight'],['Hardware-aware edge AI','hardware|edge'],['Explainable AI','explainable|transparent'],['IoT & real-time systems','IoT|real-time']]},
+{n:'Biometrics\n& security',t:'Biometrics & security',c:'#c3a6ff',k:'biometric|authentication|identification|individuals|cybersecurity|gait',d:'Using the uniqueness of a person’s heartbeat and movement to verify identity, and machine learning to protect systems from attack.',p:'Granted UK patent: multi-branch biometric sensor for ECG authentication.',L:[['ECG authentication','biometric|authentication|individuals'],['Gait recognition','gait'],['Cybersecurity','cybersecurity']]},
+{n:'Applied AI\nbeyond health',t:'Applied AI beyond health',c:'#9fd8ff',k:'glacial|MIMO|toxic|gesture|bioacoustic|sitting|Time–Time',d:'The same deep-learning toolkit applied to climate, wireless communication, language and human–computer interaction.',p:'Granted UK patent on edge node allocation in Open RAN; Indian patents on assistive smart glasses and navigation.',L:[['Glacial lakes (satellite)','glacial'],['Massive MIMO / 6G','MIMO'],['Toxic comment detection','toxic'],['Gesture & activity','gesture|sitting'],['Bioacoustics','bioacoustic']]}];
+svg.setAttribute('viewBox','0 0 700 700');
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).append(e);return e};
+const match=k=>{const re=new RegExp(k,'i');return PUB.filter(p=>re.test(p[1]))};
+const C=350,R1=185,R2=300,LG=el('g',{}),NG=el('g',{});
+let groups=[],dots=[],cur=null;
+const list=m=>m.length?`<ol>${m.slice(0,5).map(p=>`<li>${esc(p[1])}<span>${esc(p[2])}</span></li>`).join('')}</ol>${m.length>5?`<p class="note" style="margin:8px 0 0">+ ${m.length-5} more</p>`:''}`:'<p class="note">No papers listed yet.</p>';
+const intro=()=>{cur=null;focus(null);panel.innerHTML=`<span class="tg" style="background:var(--navy)">AI for healthcare</span><h3>One goal, five directions</h3><p>My work builds deep-learning systems that turn raw biomedical data into reliable decisions: small enough to run on everyday devices and clear enough for clinicians to trust.</p><div class="k"><div><b>${PUB.length}</b><small>papers</small></div><div><b>7</b><small>patents</small></div><div><b>5</b><small>areas</small></div></div><p>Tap an area on the map to explore it.</p>`};
+const focus=i=>{groups.forEach((g,j)=>g.forEach(e=>e.classList.toggle('dim',i!=null&&j!=i)));NG.querySelectorAll('g.hubn').forEach((n,j)=>n.classList.toggle('on',j===i));dots.forEach(d=>d.classList.remove('hot'))};
+const area=i=>{cur=i;focus(i);const a=A[i],m=match(a.k);panel.innerHTML=`<span class="tg" style="background:${a.c};color:#0a2f72">${m.length} papers</span><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p><p><b>Highlight:</b> ${esc(a.p)}</p><p class="note" style="margin:0 0 8px">Topics</p><div class="tops">${a.L.map((l,j)=>`<button data-j="${j}">${esc(l[0])} <em>${match(l[1]).length}</em></button>`).join('')}</div><div id="rml">${list(m)}</div><p style="margin:14px 0 0"><button class="lnk" id="rmb">← Back to overview</button></p>`;
+panel.querySelectorAll('.tops button').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');panel.querySelectorAll('.tops button').forEach(x=>x!=b&&x.classList.remove('on'));const j=+b.dataset.j;dots.forEach(d=>d.classList.toggle('hot',on&&+d.dataset.a==i&&+d.dataset.l==j));$('rml').innerHTML=list(match(on?a.L[j][1]:a.k))}));
+$('rmb').addEventListener('click',intro)};
+// centre
+const core=el('g',{class:'n',tabindex:0,role:'button','aria-label':'Overview'},NG);
+el('circle',{cx:C,cy:C,r:96,fill:'#7cc4ff',class:'core',opacity:.16},core);el('circle',{cx:C,cy:C,r:78,fill:'#0a2f72',stroke:'#7cc4ff','stroke-width':3},core);
+[['AI for',-15],['healthcare',17]].forEach(([s,dy])=>{const t=el('text',{x:C,y:C+dy,'text-anchor':'middle','dominant-baseline':'middle','font-size':26,'font-weight':700},core);t.textContent=s});
+core.addEventListener('click',intro);
+A.forEach((a,i)=>{const ang=(-90+i*72)*Math.PI/180,hx=C+R1*Math.cos(ang),hy=C+R1*Math.sin(ang),g=[];
+g.push(el('line',{x1:C,y1:C,x2:hx,y2:hy,class:'ln hub',stroke:a.c},LG));
+const n=a.L.length,span=56;
+a.L.forEach((l,j)=>{const la=ang+((-span/2+span*(n==1?.5:j/(n-1)))*Math.PI/180),lx=C+R2*Math.cos(la),ly=C+R2*Math.sin(la);
+g.push(el('path',{d:`M${hx} ${hy} Q${C+(R1+60)*Math.cos(la)} ${C+(R1+60)*Math.sin(la)} ${lx} ${ly}`,class:'ln'},LG));
+const d=el('g',{class:'n leaf pop',style:`animation-delay:${.7+i*.1+j*.05}s`,tabindex:0,role:'button','aria-label':l[0]},NG);d.dataset.a=i;d.dataset.l=j;
+el('circle',{cx:lx,cy:ly,r:13,fill:a.c},d);el('title',{},d).textContent=l[0];dots.push(d);g.push(d);
+const go=()=>{if(cur!==i)area(i);const b=panel.querySelector(`.tops button[data-j="${j}"]`);if(b&&!b.classList.contains('on'))b.click()};d.addEventListener('click',go);d.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})});
+const h=el('g',{class:'n hubn pop',style:`animation-delay:${.3+i*.1}s`,tabindex:0,role:'button','aria-label':a.t},NG);
+el('circle',{cx:hx,cy:hy,r:70,fill:a.c},h);
+const ls=a.n.split('\n'),t=el('text',{x:hx,y:hy-(ls.length-1)*11,'text-anchor':'middle','dominant-baseline':'middle','font-size':19,'font-weight':700,fill:'#0a2f72'},h);
+ls.forEach((s,k)=>{const ts=el('tspan',{x:hx,dy:k?23:0,fill:'#0a2f72'},t);ts.textContent=s});
+h.addEventListener('click',()=>area(i));h.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();area(i)}});
+if(matchMedia('(hover:hover)').matches)h.addEventListener('mouseenter',()=>{if(cur!==i)area(i)});
+g.push(h);groups.push(g)});
+intro();
+}
 }

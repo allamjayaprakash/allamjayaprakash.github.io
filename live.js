@@ -30,7 +30,7 @@ function chart(rows){
   r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W(),H());box.prepend(r.domElement);
   scene.add(new THREE.AmbientLight(0xffffff,.55));
   const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(6,14,10);scene.add(dl);
-  const pl=new THREE.PointLight(0xff3b5c,1,40);pl.position.set(-8,6,6);scene.add(pl);
+  const pl=new THREE.PointLight(0x4fa3ff,1,40);pl.position.set(-8,6,6);scene.add(pl);
   const n=rows.length,gap=1.6,x0=-(n-1)*gap/2;
   const mx=Math.max(...rows.map(c=>c.cited_by_count),1),S=7/mx;
   const grid=new THREE.GridHelper(n*gap+3,n+2,0x34446e,0x1d2a45);scene.add(grid);
@@ -38,11 +38,11 @@ function chart(rows){
   const bars=[];
   rows.forEach((c,i)=>{
     const x=x0+i*gap;
-    [[c.cited_by_count*S,0xff3b5c,-.4,c.cited_by_count],[c.works_count*20*S,0x4f8cff,.45,c.works_count]].forEach(([h,col,z,v])=>{
+    [[c.cited_by_count*S,0x4fa3ff,-.4,c.cited_by_count],[c.works_count*20*S,0xe8f1ff,.45,c.works_count]].forEach(([h,col,z,v])=>{
       const hh=Math.max(h,.05);
       const m=new THREE.Mesh(new THREE.BoxGeometry(.62,1,.62),new THREE.MeshStandardMaterial({color:col,roughness:.35,metalness:.2,emissive:col,emissiveIntensity:.12}));
       m.position.set(x,0,z);m.scale.y=.001;m.userData={h:hh};scene.add(m);bars.push(m);
-      const l=label(String(v),col==0xff3b5c?'#ffd0d8':'#cfe0ff',44);l.position.set(x,hh+.45,z);l.userData={h:hh};l.material.opacity=0;scene.add(l);bars.push(l);
+      const l=label(String(v),col==0x4fa3ff?'#ffd0d8':'#cfe0ff',44);l.position.set(x,hh+.45,z);l.userData={h:hh};l.material.opacity=0;scene.add(l);bars.push(l);
     });
     const yl=label(String(c.year),'#c7d1ea',40);yl.position.set(x,-.05,1.55);scene.add(yl);
   });
