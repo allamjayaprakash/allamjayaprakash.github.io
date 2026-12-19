@@ -71,5 +71,5 @@ function works(list){
 }
 
 fetch('https://api.openalex.org/authors/'+AUTHOR).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>stats(a,true)).catch(()=>stats(FALLBACK,false));
-fetch(`https://api.openalex.org/works?filter=author.id:${AUTHOR}&sort=cited_by_count:desc&per_page=25`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>works(d.results||[])).catch(()=>{$('works').innerHTML='<li><div><b>The live list could not load right now.</b><span><a href="https://scholar.google.com/citations?user=-GplJh4AAAAJ">See all papers on Google Scholar ↗</a></span></div></li>'});
+fetch(`https://api.openalex.org/works?filter=author.id:${AUTHOR}&sort=cited_by_count:desc&per_page=25`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>works(d.results||[])).catch(()=>{$('works').innerHTML='<li><div><b>The live list could not load right now.</b><span><a href="https://scholar.google.com/citations?user=-GplJh4AAAAJ&hl=en">See all papers on Google Scholar ↗</a></span></div></li>'});
 }
