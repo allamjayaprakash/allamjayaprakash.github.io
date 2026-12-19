@@ -276,3 +276,15 @@ section h2::after{transform-origin:left;transition:transform .9s .2s cubic-bezie
 .kf button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .kst{margin:12px 0 0;font-weight:600;min-height:1.4em}.kst.ok{color:#7ee2a8}.kst.err{color:#ffb3c0}
+
+.feat{padding:40px 0 10px}
+.fbox{position:relative;overflow:hidden;padding:30px;border-radius:24px;background:linear-gradient(135deg,var(--navy),#1b2f66);color:#fff;box-shadow:0 24px 50px rgba(11,21,48,.25);animation:up .9s ease-out both}
+.fbox::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:var(--red);filter:blur(80px);opacity:.25;right:-80px;top:-100px}
+.fbox h3{color:#fff;font-size:clamp(22px,3vw,30px);margin:12px 0 10px;max-width:30ch;position:relative}
+.fbox p{color:#c7d1ea;max-width:70ch;margin:0 0 18px;position:relative}
+.fbox a{position:relative;display:inline-flex;min-height:46px;align-items:center;padding:0 22px;border-radius:99px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.fnew{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--red);color:#fff;font-size:13px;font-weight:700;animation:pl 2.4s infinite}
+.news{padding:28px 0 0}
+.news a{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:18px 22px;border-radius:18px;background:var(--card);border:1.5px solid var(--red);text-decoration:none;transition:transform .25s,box-shadow .25s}
+.news a:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(255,59,92,.18)}
+.news b{flex:1 1 300px;font-weight:600}.news i{font-style:normal;color:var(--red);font-weight:700}
