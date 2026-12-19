@@ -239,3 +239,25 @@ blockquote{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-wei
 .cc small{display:block;color:#b9c3dc;font-size:13px}.cc:hover small{color:#ffe3e8}
 .cc b{font-size:clamp(16px,2vw,19px);overflow-wrap:anywhere}
 footer a{color:inherit}
+
+/* gentle animations */
+.hero h1,.hero .role,.hero .role+p,.hero .tags,.hero .cta,.phero .crumb,.phero h1,.phero p{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.1s}.hero .role{animation-delay:.25s}.hero .role+p{animation-delay:.35s}.hero .tags{animation-delay:.45s}.hero .cta{animation-delay:.55s}
+.phero h1{animation-delay:.1s}.phero p{animation-delay:.22s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.pic{animation:fadein 1.1s .2s ease-out both}
+.pic img{animation:float 7s ease-in-out 1.3s infinite}
+@keyframes fadein{from{opacity:0;transform:scale(.96)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+.tags span{animation:up .6s ease-out both}.tags span:nth-child(2){animation-delay:.55s}.tags span:nth-child(3){animation-delay:.65s}.tags span:nth-child(4){animation-delay:.75s}
+section h2::after{transform-origin:left;transition:transform .9s .2s cubic-bezier(.2,.7,.2,1)}
+.rv section h2::after,.rv h2::after{transform:scaleX(0)}.rv.in h2::after{transform:scaleX(1)}
+.stats div{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.stats div:nth-child(2){animation-delay:.1s}.stats div:nth-child(3){animation-delay:.2s}.stats div:nth-child(4){animation-delay:.3s}
+.spot{position:relative;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),rgba(255,59,92,.10),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.spot:hover::before{opacity:1}
+.explore i{transition:transform .25s}.explore a:hover i{transform:translateX(6px)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.phero .orb{animation:drift 16s ease-in-out infinite alternate}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:40px;pointer-events:none}

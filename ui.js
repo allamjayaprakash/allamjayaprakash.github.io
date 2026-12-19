@@ -25,4 +25,13 @@ const tb=$('tb');if(tb){const show=id=>['roles','talks'].forEach(s=>$(s).classLi
 const jy=$('jy');
 if(jy){const items=[...document.querySelectorAll('#exp li')];jy.innerHTML=items.map((li,i)=>{const t=li.querySelector('b').textContent.split(',');return `<button data-i="${i}">${esc((t[1]||t[0]).trim())}<small>${esc(li.querySelector('time').textContent)}</small></button>`}).reverse().join('');
 jy.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{jy.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));items.forEach(x=>x.classList.remove('hl'));const li=items[b.dataset.i];li.classList.add('hl');li.scrollIntoView({behavior:'smooth',block:'center'})}))}
+
+// spotlight that follows the pointer on cards
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+document.querySelectorAll('.card,.explore a,.areas div,.stats div,.affs span,.live div,.pn a').forEach(el=>{el.classList.add('spot');el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')})});
+}
+// soft ripple on buttons
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.addEventListener('pointerdown',e=>{const b=e.target.closest('.cta a,.btns a,.pubbar button,.journey button,.cta2 a,.cc');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(b).position=='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(s);setTimeout(()=>s.remove(),650)});
+// wave edge at the bottom of page headers
+document.querySelectorAll('.phero').forEach(h=>h.insertAdjacentHTML('beforeend','<svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C240 40 480 0 720 18 S1200 38 1440 14 V40 H0Z" fill="var(--bg)"/></svg>'));
 }

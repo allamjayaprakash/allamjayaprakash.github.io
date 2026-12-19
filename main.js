@@ -107,6 +107,7 @@ const pic=document.querySelector('.pic'),hero=document.querySelector('.hero');
 if(pic&&hero&&matchMedia('(hover:hover)').matches){hero.addEventListener('mousemove',e=>{const r=pic.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pic.style.transform=`perspective(900px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`});hero.addEventListener('mouseleave',()=>pic.style.transform='')}
 }
 tl('rol',[
+['2027 – 2030','Editorial Board Member, International Journal of Applied Mathematics and Computer Science (AMCS)','University of Zielona Góra with De Gruyter Brill · indexed in SCIE and Scopus'],
 ['2026 – present','Associate Editor, IEEE Journal of Biomedical and Health Informatics','Artificial Intelligence section'],
 ['Lead Guest Editor','IEEE J-BHI Special Issue','Multimodal Edge-AI for Real-Time Digital Twins in Personalized Healthcare'],
 ['Guest Editor','IEEE J-BHI Special Issue','Role of AI and Explainable AI in Integrative Approaches for Healthcare Data Analysis'],
