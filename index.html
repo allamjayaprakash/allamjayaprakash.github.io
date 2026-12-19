@@ -21,6 +21,26 @@ section>.wrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);g
 section h2{font-size:clamp(30px,4vw,44px)}
 section h2::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--red);margin-top:14px}
 @media(max-width:820px){section>.wrap{grid-template-columns:minmax(0,1fr)}section{padding:48px 0}}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),#ffb36b);z-index:9}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(60px,-40px) scale(1.15)}}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;animation:tw 4s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{opacity:.8}}
+.typed{color:#fff;border-right:2px solid var(--red);padding-right:3px;animation:caret .8s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+.pulse{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);margin-left:10px;vertical-align:middle;box-shadow:0 0 0 0 rgba(255,59,92,.7);animation:pl 1.6s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 14px rgba(255,59,92,0)}100%{box-shadow:0 0 0 0 rgba(255,59,92,0)}}
+.cta a{position:relative;overflow:hidden;transition:transform .2s}.cta a:hover{transform:translateY(-2px)}
+.cta a:first-child::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,59,92,.35) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.5s infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.pic{transition:transform .25s ease-out;transform-style:preserve-3d}
+.stats div,.areas div,.card,.tl li{transition:transform .25s,box-shadow .25s,opacity .5s}
+.stats div:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(255,59,92,.22)}
+.areas div:hover,.card:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(11,21,48,.16)}
+.tl li:hover{transform:translateX(6px)}
+.chips span{transition:background .2s,color .2s}.chips span:hover{background:var(--red);color:#fff}
+.st{opacity:0;transform:translateY(16px)}.st.in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 .scroll{overflow-x:auto}html{scroll-padding-top:64px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -36,6 +56,7 @@ nav .links{display:flex;gap:20px;font-size:15px}
 nav .links a{flex:none;text-decoration:none;color:#b9c3dc}nav .links a:hover{color:#fff}
 @media(max-width:900px){nav{position:static}nav .wrap{height:auto;padding-block:12px;flex-wrap:wrap;gap:6px}nav .links{width:100%}}
 </style>
+<div id="prog"></div>
 <nav><div class="wrap"><b>AJP<i>.</i></b><div class="links scroll">
 <a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#patents">Patents</a><a href="#publications">Publications</a><a href="#roles">Editorial</a><a href="#talks">Talks</a><a href="#contact">Contact</a></div></div></nav>
 
@@ -65,10 +86,12 @@ nav .links a{flex:none;text-decoration:none;color:#b9c3dc}nav .links a:hover{col
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom:70px}.pic{order:-1;width:min(78%,300px)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <header class="hero">
+<div class="orb" style="width:380px;height:380px;background:#ff3b5c;top:-120px;right:8%"></div><div class="orb" style="width:320px;height:320px;background:#2f6bff;bottom:-140px;left:-60px;animation-delay:-6s"></div><div id="sparks" style="position:absolute;inset:0;pointer-events:none"></div>
 <svg class="ecg" viewBox="0 0 1600 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 H180 l20-10 20 10 H300 l14 0 10-70 14 120 12-60 10 10 H520 l25-18 25 18 H720 l20-10 20 10 H840 l14 0 10-70 14 120 12-60 10 10 H1060 l25-18 25 18 H1260 l20-10 20 10 H1380 l14 0 10-70 14 120 12-60 10 10 H1600"/></svg>
 <div class="wrap">
 <div>
-<h1><span>Ph.D. · Senior Member, IEEE · AI for Healthcare</span>Dr. Allam<br>Jaya Prakash</h1>
+<h1><span>Ph.D. · Senior Member, IEEE · AI for Healthcare</span>Dr. Allam<br>Jaya Prakash<i class="pulse" aria-hidden="true"></i></h1>
+<p class="role" style="margin:14px 0 0;color:#b9c3dc">Working on <span class="typed" id="typed">AI for healthcare</span></p>
 <p class="role">Assistant Professor, Electronics &amp; Communication Engineering, Birla Institute of Technology Mesra</p>
 <p>I build deep-learning systems for healthcare: ECG beat classification, non-invasive blood-glucose monitoring, biometric authentication and medical imaging, designed to run in real time on edge and mobile devices.</p>
 <div class="tags"><span class="r">Stanford Top 2% Scientists, 2024</span><span>Associate Editor, IEEE J-BHI</span><span>Editor-in-Chief, Frontiers in Biomedical Signal Processing</span></div>
@@ -90,6 +113,11 @@ nav .links a{flex:none;text-decoration:none;color:#b9c3dc}nav .links a:hover{col
 .areas b{display:block;font-family:"Space Grotesk";font-size:18px;margin-bottom:4px}
 .areas p{margin:0;color:var(--mut);font-size:15px}
 .lede{font-size:19px;max-width:66ch;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
+.chips b{width:100%;font-family:"Space Grotesk";font-size:15px;color:var(--mut)}
+.chips span{padding:6px 14px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:500}
+blockquote{margin:30px 0 0;padding:22px 26px;border-radius:18px;background:var(--navy);color:#fff;font-size:19px;line-height:1.5;font-family:"Space Grotesk";position:relative}
+blockquote::before{content:"“";position:absolute;top:-18px;left:18px;font-size:72px;color:var(--red);line-height:1}
 </style>
 <section id="about"><div class="wrap"><h2>About</h2><div>
 <p class="lede">My Ph.D. at NIT Rourkela focused on patient-specific ECG beat classification with deep learning. Since then I have worked across India and the UAE, as a Post-Doctoral Fellow at United Arab Emirates University and as faculty at VIT Vellore, Adani University and now BIT Mesra. My blood-glucose monitoring work was selected for the UAEU Research-to-Commercialization (R2C) Program 2026 with AED 100,000 in funding.</p>
@@ -98,7 +126,11 @@ nav .links a{flex:none;text-decoration:none;color:#b9c3dc}nav .links a:hover{col
 <div><b>Edge &amp; explainable AI</b><p>Lightweight, hardware-aware models for wearables and real-time devices.</p></div>
 <div><b>Medical imaging</b><p>Breast cancer, kidney stones, brain tumours, polyps and malaria detection.</p></div>
 <div><b>Biometrics &amp; security</b><p>ECG-based authentication and machine learning for cybersecurity.</p></div>
-</div></div></div></section>
+</div>
+<div class="chips"><b>Research interests</b><span>Machine learning</span><span>Deep learning</span><span>Explainable AI (XAI)</span><span>Signal &amp; image processing</span><span>Sensors &amp; wearables</span><span>Prediction problems</span><span>Cybersecurity</span></div>
+<div class="chips"><b>Tools</b><span>Python</span><span>LaTeX</span><span>Linux</span></div>
+<blockquote>My aim is to use science and technology to solve real problems people face today, and to show students what cutting-edge technology can do so they join in the work of discovery.</blockquote>
+</div></div></section>
 
 <style>
 .tl{list-style:none;margin:0;padding:0}
@@ -145,9 +177,17 @@ h3{font-size:22px;margin:38px 0 16px}h3:first-child{margin-top:0}
 #pubs li::marker{color:var(--red);font-weight:700;font-size:14px}
 #pubs b{font-weight:600}
 #pubs span{display:block;color:var(--mut);font-size:14px}
+.yrs{margin-bottom:26px;padding:20px;border-radius:18px;background:var(--bg)}
+.yrs b{font-family:"Space Grotesk";display:block;margin-bottom:12px}
+#yrs{display:flex;align-items:flex-end;gap:6px;height:150px}
+#yrs div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut)}
+#yrs i{display:block;width:100%;max-width:44px;background:var(--red);border-radius:6px 6px 0 0;transform-origin:bottom;animation:grow .9s ease-out both}
+#yrs em{font-style:normal;font-weight:700;color:var(--ink);font-size:13px}
+@keyframes grow{from{transform:scaleY(0)}}
 .links2{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:18px;font-weight:600}
 </style>
 <section id="publications"><div class="wrap"><h2>Publications</h2><div>
+<div class="yrs"><b>Publications per year</b><div id="yrs"></div></div>
 <div class="pubbar" role="group" aria-label="Filter publications">
 <button aria-pressed="true" data-k="all">All</button><button aria-pressed="false" data-k="j">Journals</button><button aria-pressed="false" data-k="c">Conferences</button><button aria-pressed="false" data-k="b">Book chapters</button>
 </div>
@@ -172,6 +212,7 @@ footer{padding:20px;text-align:center;font-size:13px;color:#9aa6c2;background:va
 <section id="contact"><div class="wrap"><h2>Contact</h2><div>
 <p class="big"><a href="mailto:allamjayaprakash@gmail.com">allamjayaprakash@gmail.com</a></p>
 <p class="m">Department of Electronics &amp; Communication Engineering, Birla Institute of Technology Mesra, Ranchi, Jharkhand 835215, India</p>
+<p class="m">Also: allamjayaprakash@ieee.org · <a href="https://sites.google.com/view/allamjayaprakash/home">Google Sites profile ↗</a> · <a href="https://github.com/allamjayaprakash">GitHub ↗</a></p>
 <p class="m">Open to research collaborations, invited talks, Ph.D. supervision and industry consultancy in AI for healthcare.</p>
 </div></div></section>
 <footer>© 2026 Dr. Allam Jaya Prakash</footer>
@@ -263,6 +304,25 @@ const ol=document.getElementById('pubs'),btns=[...document.querySelectorAll('.pu
 const show=k=>{ol.innerHTML=P.filter(p=>k=='all'||p[0]==k).map(p=>`<li><b>${esc(p[1])}</b><span>${esc(p[2])}</span></li>`).join('');btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k))};
 btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));show('all');
 addEventListener('claude:export',e=>e.detail.setRows('#pubs',P.map(p=>({Title:p[1],Venue:p[2]}))));
+const Y={};P.forEach(p=>{const m=p[2].match(/(?:19|20)\d\d/);if(m)Y[m[0]]=(Y[m[0]]||0)+1});
+const ys=Object.keys(Y).sort(),mxY=Math.max(...Object.values(Y));
+document.getElementById('yrs').innerHTML=ys.map(y=>`<div><em>${Y[y]}</em><i style="height:${Y[y]/mxY*100}%"></i>${y}</div>`).join('');
+const bar=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!still){
+document.querySelectorAll('.stats b').forEach(el=>{const n=+el.textContent;let t0;const step=t=>{t0??=t;const k=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('section>.wrap').forEach(el=>{el.classList.add('rv');io.observe(el)});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.tl li,.card,.areas div').forEach((el,i)=>{el.classList.add('st');el.style.transitionDelay=(i%4)*80+'ms';io2.observe(el)});
+const sp=document.getElementById('sparks');sp.innerHTML=Array.from({length:40},()=>`<i class="spark" style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s"></i>`).join('');
+const words=['AI for healthcare','ECG heartbeat classification','non-invasive glucose monitoring','edge AI for wearables','explainable deep learning','medical image analysis'];
+const ty=document.getElementById('typed');let wi=0,ci=words[0].length,del=true;
+const tick=()=>{const w=words[wi];ci+=del?-1:1;ty.textContent=w.slice(0,ci);let d=del?35:70;if(!del&&ci==w.length){del=true;d=1800}else if(del&&ci==0){del=false;wi=(wi+1)%words.length;d=300}setTimeout(tick,d)};setTimeout(tick,2200);
+const pic=document.querySelector('.pic'),hero=document.querySelector('.hero');
+if(matchMedia('(hover:hover)').matches){hero.addEventListener('mousemove',e=>{const r=pic.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;pic.style.transform=`perspective(900px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`});hero.addEventListener('mouseleave',()=>pic.style.transform='')}
+}
 tl('rol',[
 ['2026 – present','Associate Editor, IEEE Journal of Biomedical and Health Informatics','Artificial Intelligence section'],
 ['Lead Guest Editor','IEEE J-BHI Special Issue','Multimodal Edge-AI for Real-Time Digital Twins in Personalized Healthcare'],
