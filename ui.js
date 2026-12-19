@@ -34,4 +34,19 @@ document.querySelectorAll('.card,.explore a,.areas div,.stats div,.affs span,.li
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.addEventListener('pointerdown',e=>{const b=e.target.closest('.cta a,.btns a,.pubbar button,.journey button,.cta2 a,.cc');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;if(getComputedStyle(b).position=='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(s);setTimeout(()=>s.remove(),650)});
 // wave edge at the bottom of page headers
 document.querySelectorAll('.phero').forEach(h=>h.insertAdjacentHTML('beforeend','<svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C240 40 480 0 720 18 S1200 38 1440 14 V40 H0Z" fill="var(--bg)"/></svg>'));
+
+// keep-in-touch form (delivered by FormSubmit to the inbox below)
+const kf=$('kf');
+if(kf){const TO='allamjayaprakash@gmail.com',st=$('kf-st'),btn=$('kf-btn');
+kf.addEventListener('submit',async e=>{e.preventDefault();st.className='kst';
+const req=['kf-name','kf-email','kf-msg'].map($);let ok=true;req.forEach(el=>{const v=el.value.trim();const bad=!v||(el.type=='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));el.classList.toggle('bad',bad);if(bad)ok=false});
+if(!ok){st.textContent='Please fill in your name, a valid email and a message.';st.classList.add('err');return}
+if(kf._honey.value)return;
+btn.disabled=true;btn.textContent='Sending…';
+const d={name:$('kf-name').value.trim(),email:$('kf-email').value.trim(),organisation:$('kf-org').value.trim(),purpose:$('kf-purpose').value,message:$('kf-msg').value.trim(),_subject:'Website message: '+$('kf-purpose').value+' from '+$('kf-name').value.trim(),_replyto:$('kf-email').value.trim(),_template:'table',_captcha:'false'};
+try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));
+if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'failed');
+kf.reset();st.textContent='Thank you! Your message has been sent. I will get back to you soon.';st.classList.add('ok')}
+catch(err){st.textContent='Sorry, the message could not be sent right now. Please email jayaprakash@bitmesra.ac.in directly.';st.classList.add('err')}
+finally{btn.disabled=false;btn.textContent='Send message'}})}
 }

@@ -261,3 +261,18 @@ section h2::after{transform-origin:left;transition:transform .9s .2s cubic-bezie
 @keyframes rip{to{transform:scale(4);opacity:0}}
 .phero .orb{animation:drift 16s ease-in-out infinite alternate}
 .wave{position:absolute;left:0;right:0;bottom:-1px;height:40px;pointer-events:none}
+
+.kf{margin:8px 0 30px;padding:26px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.kf h3{color:#fff;font-size:26px;margin:0 0 4px}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 14px}
+.kf label{display:block;font-size:14px;color:#c7d1ea;font-weight:500}
+.kf input,.kf select,.kf textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;color:#fff;background:rgba(8,16,31,.6);border:1.5px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;min-height:48px;transition:border-color .2s,box-shadow .2s}
+.kf select option{color:#111}
+.kf textarea{resize:vertical}
+.kf input:focus,.kf select:focus,.kf textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(255,59,92,.2)}
+.kf .bad{border-color:#ff8a9d}
+.kf button{margin-top:16px;font:inherit;font-weight:700;font-size:16px;min-height:50px;padding:0 30px;border:0;border-radius:99px;background:var(--red);color:#fff;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,opacity .2s}
+.kf button:hover{transform:translateY(-2px)}.kf button:disabled{opacity:.6;cursor:wait;transform:none}
+.kf button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.kst{margin:12px 0 0;font-weight:600;min-height:1.4em}.kst.ok{color:#7ee2a8}.kst.err{color:#ffb3c0}
