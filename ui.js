@@ -49,4 +49,21 @@ if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'fai
 kf.reset();st.textContent='Thank you! Your message has been sent. I will get back to you soon.';st.classList.add('ok')}
 catch(err){st.textContent='Sorry, the message could not be sent right now. Please email jayaprakash@bitmesra.ac.in directly.';st.classList.add('err')}
 finally{btn.disabled=false;btn.textContent='Send message'}})}
+
+// home: word reveal, neural network background
+const hh=document.querySelector('.hero h1'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(hh&&!calm){let k=0;hh.childNodes.forEach(n=>{if(n.nodeType==3&&n.textContent.trim()){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('b');w.className='w';const i=document.createElement('i');i.textContent=t;i.style.animationDelay=(.15+k++*.12)+'s';w.append(i);f.append(w)});n.replaceWith(f)}})}
+const cv=$('net');
+if(cv&&cv.getContext&&!calm){const g=cv.getContext('2d'),hero=cv.parentElement;let W,H,P=[],mx=-1e3,my=-1e3,run=true;
+const size=()=>{const d=Math.min(devicePixelRatio,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);const n=Math.round(Math.min(90,W*H/14000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.8}))};
+size();new ResizeObserver(size).observe(hero);
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});hero.addEventListener('pointerleave',()=>{mx=my=-1e3});
+new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)requestAnimationFrame(draw)}).observe(hero);
+const L=130;
+function draw(){if(!run)return;g.clearRect(0,0,W,H);
+for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;if(dd<14400){p.x+=dx/90;p.y+=dy/90}}
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<L){g.strokeStyle=`rgba(140,170,255,${(1-d/L)*.35})`;g.lineWidth=1;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+for(const p of P){const near=Math.hypot(p.x-mx,p.y-my)<160;g.fillStyle=near?'rgba(255,90,120,.95)':'rgba(200,215,255,.8)';g.beginPath();g.arc(p.x,p.y,near?p.r+1:p.r,0,7);g.fill()}
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw)}
 }

@@ -288,3 +288,20 @@ section h2::after{transform-origin:left;transition:transform .9s .2s cubic-bezie
 .news a{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:18px 22px;border-radius:18px;background:var(--card);border:1.5px solid var(--red);text-decoration:none;transition:transform .25s,box-shadow .25s}
 .news a:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(255,59,92,.18)}
 .news b{flex:1 1 300px;font-weight:600}.news i{font-style:normal;color:var(--red);font-weight:700}
+
+/* home hero animations */
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.hero h1 b.w{font-weight:inherit;display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.hero h1 .w>i{display:inline-block;font-style:normal;transform:translateY(110%);animation:wu .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes wu{to{transform:none}}
+.hero h1{animation:none!important}
+.pic{isolation:isolate}
+.ring{position:absolute;inset:-10px;border-radius:28px;z-index:-1;background:conic-gradient(from var(--a,0deg),#ff3b5c,#4f8cff,#7ee2c8,#ff3b5c);filter:blur(2px);opacity:.85;animation:spin 8s linear infinite}
+.ring::after{content:"";position:absolute;inset:-14px;border-radius:36px;background:inherit;filter:blur(28px);opacity:.45}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.scrl{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.45);border-radius:14px;z-index:3}
+.scrl span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.8s ease-in-out infinite}
+@keyframes sc{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media(max-width:820px){.scrl{display:none}}
+.hero .tags span{transition:transform .25s}.hero .tags span:hover{transform:translateY(-2px)}
