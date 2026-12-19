@@ -12,7 +12,8 @@ const count=(el,n)=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){e
 
 function stats(a,live){
   count($('lc'),a.cited_by_count);count($('lh'),a.summary_stats.h_index);count($('li'),a.summary_stats.i10_index);count($('lw'),a.works_count);
-  $('lstat').textContent=live?'Live from OpenAlex · updated '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Showing saved figures (live data could not load right now)';
+  document.querySelectorAll('.gs').forEach(e=>count(e,+e.dataset.n));
+  $('lstat').textContent=live?'Google Scholar figures · live OpenAlex data updated '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Showing saved figures (live data could not load right now)';
   chart(a.counts_by_year.filter(c=>c.year>=2019).sort((x,y)=>x.year-y.year));
 }
 
