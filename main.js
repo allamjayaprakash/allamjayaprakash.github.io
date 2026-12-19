@@ -118,6 +118,7 @@ tl('rol',[
 ['2021 – present','Reviewer','PLOS ONE, IEEE Access, IEEE Sensors Journal, IEEE Trans. Cybernetics, IETE JR, BSPC, Expert Systems with Applications']]);
 tl('aw',[
 ['2024','Listed in Stanford’s Top 2% Scientists',''],
+['Fellow','Fellow, Institution of Electronics and Telecommunication Engineers (IETE)',''],
 ['2024','Senior Member, IEEE',''],
 ['2023','Best Paper Award, IEEE ICMACC-2022',''],
 ['2010, 2012, 2013','Qualified GATE','']]);
