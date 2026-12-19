@@ -62,8 +62,8 @@ new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)requestAnimationFr
 const L=130;
 function draw(){if(!run)return;g.clearRect(0,0,W,H);
 for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;if(dd<14400){p.x+=dx/90;p.y+=dy/90}}
-for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<L){g.strokeStyle=`rgba(140,170,255,${(1-d/L)*.35})`;g.lineWidth=1;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
-for(const p of P){const near=Math.hypot(p.x-mx,p.y-my)<160;g.fillStyle=near?'rgba(255,90,120,.95)':'rgba(200,215,255,.8)';g.beginPath();g.arc(p.x,p.y,near?p.r+1:p.r,0,7);g.fill()}
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<L){g.strokeStyle=`rgba(26,102,217,${(1-d/L)*.28})`;g.lineWidth=1;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+for(const p of P){const near=Math.hypot(p.x-mx,p.y-my)<160;g.fillStyle=near?'rgba(26,102,217,.95)':'rgba(11,58,143,.45)';g.beginPath();g.arc(p.x,p.y,near?p.r+1:p.r,0,7);g.fill()}
 requestAnimationFrame(draw)}
 requestAnimationFrame(draw)}
 
