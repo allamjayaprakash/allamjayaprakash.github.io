@@ -6,8 +6,11 @@ const mb=$('mb'),ov=$('ov');
 if(mb){const set=o=>{mb.setAttribute('aria-expanded',o);ov.hidden=!o;document.body.style.overflow=o?'hidden':''};
 mb.addEventListener('click',()=>set(ov.hidden));addEventListener('keydown',e=>{if(e.key=='Escape')set(false)})}
 // page transitions
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.addEventListener('click',e=>{const a=e.target.closest('a[href$=".html"]');if(!a||e.metaKey||e.ctrlKey||a.target)return;e.preventDefault();document.body.classList.add('out');setTimeout(()=>location.href=a.href,200)});
-addEventListener('pageshow',()=>document.body.classList.remove('out'));
+const NAMES={'index.html':'Home','research.html':'Research','experience.html':'Experience','publications.html':'Publications','patents.html':'Patents & books','activities.html':'Editorial & talks','gallery.html':'Gallery','contact.html':'Contact'};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute('download'))return;const h=a.getAttribute('href');if(!/^[a-z-]+\.html(#.*)?$/.test(h))return;e.preventDefault();
+const pg=NAMES[h.split('#')[0]]||'';const o=document.createElement('div');o.className='ptov';o.innerHTML=`<div><small>Dr. Jaya Prakash Allam</small><b>${pg}</b><i></i></div>`;document.body.appendChild(o);
+try{sessionStorage.setItem('pt','1')}catch(_){}setTimeout(()=>location.href=a.href,520)});
+addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('.ptov').forEach(o=>o.remove())});
 // pressed-button groups
 const group=(box,fn)=>{if(!box)return;const bs=[...box.querySelectorAll('button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x==b));fn(b)}))};
 // research: related papers
@@ -130,4 +133,12 @@ group($('gf'),b=>{const c=b.dataset.c;document.querySelectorAll('#gg .gg').forEa
 
 // news show more
 const nlm=$('nlm');if(document.getElementById('nlm'))nlm.addEventListener('click',()=>{const o=$('nl').classList.toggle('open');nlm.setAttribute('aria-expanded',o);nlm.textContent=o?'Show less ↑':'Show all news ('+$('nl').children.length+') ↓'});
+
+// journey: fill line with scroll, reveal steps
+const jr=document.getElementById('journey');
+if(jr){const fill=jr.querySelector('.jfill'),steps=[...jr.querySelectorAll('.js')];
+const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io3.unobserve(e.target)}}),{threshold:.25,rootMargin:'0px 0px -10% 0px'});steps.forEach(s=>io3.observe(s));
+const upd=()=>{const r=jr.querySelector('.jline').getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.6-r.top)/r.height));fill.style.height=(p*100)+'%'};
+addEventListener('scroll',upd,{passive:true});upd();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)steps.forEach(s=>s.classList.add('in'))}
 }

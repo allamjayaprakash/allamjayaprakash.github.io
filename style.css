@@ -507,3 +507,33 @@ nav .links{display:flex!important;flex-wrap:wrap;justify-content:flex-end;gap:6p
 .qlist li{padding:5px 0;font-size:14.5px}.qlist li span{display:block;color:#4a5878;font-size:13px}
 .qb{font-style:normal;font-size:11px;font-weight:700;color:#fff;padding:2px 7px;border-radius:6px;vertical-align:2px;margin-left:4px}
 .cc.addr b{font-size:15.5px;line-height:1.5;font-weight:600}.cc.addr:hover{background:#fff!important;color:#0b2a66!important;transform:none}.cc.addr:hover small{color:#5d6b88!important}
+
+/* page transition */
+.ptov{position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,#0b3a8f,#1a66d9);display:grid;place-items:center;animation:ptin .5s cubic-bezier(.7,0,.3,1) both;color:#fff;text-align:center}
+.ptov small{display:block;font-size:14px;letter-spacing:.04em;opacity:.8;margin-bottom:6px}
+.ptov b{font:700 clamp(30px,5vw,52px)/1.1 "Source Serif 4",Georgia,serif;display:block;animation:up .45s .12s ease-out both}
+.ptov i{display:block;height:3px;width:0;margin:14px auto 0;background:#9fd3ff;border-radius:2px;animation:bar .45s .1s ease-out forwards}
+@keyframes ptin{from{clip-path:circle(0% at 50% 100%)}to{clip-path:circle(150% at 50% 100%)}}
+@keyframes bar{to{width:120px}}
+html.pt-in body::after{content:"Dr. Jaya Prakash Allam";position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:linear-gradient(135deg,#0b3a8f,#1a66d9);color:#fff;font:700 clamp(24px,4vw,40px) "Source Serif 4",Georgia,serif;animation:ptout .7s .05s cubic-bezier(.7,0,.3,1) forwards;pointer-events:none}
+@keyframes ptout{to{clip-path:circle(0% at 50% 0%);opacity:.6}}
+html.pt-in body{animation:none}
+/* journey */
+.jwrap{position:relative;margin-top:30px}
+.jline{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#dde6f5;border-radius:2px}
+.jfill{width:100%;height:0;background:linear-gradient(#1a66d9,#5aa9ff);border-radius:2px;transition:height .15s linear;box-shadow:0 0 12px rgba(26,102,217,.5)}
+.jsteps{list-style:none;margin:0;padding:0}
+.js{position:relative;width:50%;padding:0 46px 34px;box-sizing:border-box}
+.js.l{margin-right:50%;text-align:right}.js.r{margin-left:50%}
+.jd{position:absolute;top:4px;width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid #cfdcf5;display:grid;place-items:center;transform:scale(.4);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .4s,border-color .4s,background .4s}
+.js.l .jd{right:-22px}.js.r .jd{left:-22px}
+.jd svg{width:22px;height:22px;fill:none;stroke:#1a66d9;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.js.in .jd{transform:none;opacity:1;border-color:#1a66d9}
+.js.now .jd{background:#1a66d9;box-shadow:0 0 0 8px rgba(26,102,217,.15)}.js.now .jd svg{stroke:#fff}
+.jc{display:inline-block;text-align:left;background:#fff;border:1px solid #e1e8f4;border-radius:18px;padding:18px 20px;max-width:440px;box-shadow:0 10px 28px rgba(11,42,102,.06);opacity:0;transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js.l .jc{transform:translateX(-50px) rotate(-2deg)}.js.r .jc{transform:translateX(50px) rotate(2deg)}
+.js.in .jc{opacity:1;transform:none}
+.js.now .jc{border-color:#1a66d9;box-shadow:0 16px 36px rgba(26,102,217,.18)}
+.jc time{font-size:13px;font-weight:700;color:#1a66d9}.jc h3{font-size:21px;margin:4px 0 6px}.jc p{margin:0 0 8px;color:#33415c;font-size:15px}.jc span{font-size:13px;font-weight:600;color:#0b3a8f;background:#e8f1ff;padding:3px 10px;border-radius:99px}
+@media(max-width:760px){.jline{left:22px}.js,.js.l,.js.r{width:auto;margin:0;padding:0 0 26px 62px;text-align:left}.js.l .jd,.js.r .jd{left:0;right:auto}.js.l .jc,.js.r .jc{transform:translateY(30px)}.js.in .jc{transform:none}}
+.jc span{display:inline-block;line-height:1.4}
