@@ -460,3 +460,8 @@ section+section{border-top:1px solid #eef2f9}
 
 /* no underline on active menu item */
 nav .links a[aria-current],nav .links a[aria-current]:hover{box-shadow:none!important;border:0!important;text-decoration:none!important;color:#1a66d9!important;font-weight:600}
+
+/* hide scroll bars on menu and sideways rows; hamburger when menu doesn't fit */
+.scroll,.links,.gtrack,.journey{scrollbar-width:none;-ms-overflow-style:none}
+.scroll::-webkit-scrollbar,.links::-webkit-scrollbar,.gtrack::-webkit-scrollbar,.journey::-webkit-scrollbar{display:none;height:0}
+@media(max-width:1180px){nav{position:sticky}nav .wrap{height:60px;flex-wrap:nowrap;padding-block:0}nav .links{display:none!important}#mb{display:flex}}
