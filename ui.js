@@ -123,5 +123,8 @@ $('lbx').addEventListener('click',lclose);lb.addEventListener('click',e=>{if(e.t
 $('lbp').addEventListener('click',()=>{li=(li-1+LI.length)%LI.length;lshow()});$('lbn').addEventListener('click',()=>{li=(li+1)%LI.length;lshow()});
 addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key=='Escape')lclose();if(e.key=='ArrowRight')$('lbn').click();if(e.key=='ArrowLeft')$('lbp').click()});
 document.querySelectorAll('.gopen').forEach(b=>b.addEventListener('click',()=>lopen(window.GAL||[],+b.dataset.i)));
-const zs=[...document.querySelectorAll('.gzoom')];zs.forEach((b,i)=>b.addEventListener('click',()=>lopen(zs.map(z=>[z.dataset.src,z.dataset.cap,'']),i)));
+document.querySelectorAll('.gzoom').forEach(b=>b.addEventListener('click',()=>{const vis=[...document.querySelectorAll('.gzoom')].filter(z=>z.offsetParent);lopen(vis.map(z=>[z.dataset.src,z.dataset.cap,'']),Math.max(0,vis.indexOf(b)))}));
+
+// gallery page filter
+group($('gf'),b=>{const c=b.dataset.c;document.querySelectorAll('#gg .gg').forEach(g=>g.classList.toggle('hide',c!='all'&&g.dataset.c!=c))});
 }

@@ -134,6 +134,7 @@ tl('tk',[
 ['Nov 2025','Future Intelligent Network Toward 6G: 5G and Beyond with SDR and Machine Learning','ATAL FDP, NIT Rourkela'],
 ['Feb 2025','Keynote: Next Gen Communications — Fundamentals and Future Perspective','ATAL Academy FDP, Tirumala Engineering College'],
 ['Jan 2025','Distributed Energy Resources: Transforming Grids with Renewable Technologies','Online workshop, NIT Jamshedpur'],
+['30 Jul 2025','Resource person, one-day workshop: Awareness Programme on IETE','Tirumala Engineering College, Narasaraopet (in association with IETE)'],
 ['Apr 2024','Artificial Intelligence in Healthcare','FDP, Gonna Institute of Information Technology & Sciences'],
 ['2022','Artificial intelligence applications in engineering','SERB Karyashala workshop, NIT Rourkela']]);
 }

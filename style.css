@@ -447,3 +447,13 @@ section+section{border-top:1px solid #eef2f9}
 #lb button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer}#lb button:hover{background:#1a66d9}
 #lbx{position:absolute;top:16px;right:16px}
 @media(max-width:600px){#lbp,#lbn{position:absolute;bottom:18px}#lbp{left:30%}#lbn{right:30%}}
+
+/* gallery page */
+.ggrid{columns:3 280px;column-gap:18px;margin-top:8px}
+.gg{break-inside:avoid;margin:0 0 18px;background:#fff;border:1px solid #e1e8f4;border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s,opacity .3s;animation:up .6s ease-out both}
+.gg:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(11,42,102,.12)}
+.gg img{display:block;width:100%;height:auto;transition:transform .5s}.gg:hover img{transform:scale(1.03)}
+.gg figcaption{padding:12px 14px 14px}.gg b{display:block;color:#1a66d9;font-size:13px;font-weight:700}.gg span{display:block;font-size:14.5px;color:#14284f;margin-top:3px;line-height:1.45}
+.gg.hide{display:none}
+#gf button em{font-style:normal;opacity:.7;margin-left:4px;font-weight:500}
+.gall{font-weight:700;color:#1a66d9;text-decoration:none}.gall:hover{text-decoration:underline}
