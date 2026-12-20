@@ -27,6 +27,7 @@ cards('pat',[
 ['India · Granted 2022','A mobile-based cardiac health monitoring system using deep residual network','Indian Patent 202231071330',1],
 ['India · FER submitted','Object Detection and Navigation Device','Indian Patent 422399-001']]);
 cards('books',[
+['Elsevier · Edited book · Lead Editor','Molecular Sensing and Quantum-Enhanced Biomedical Intelligence for Precision Healthcare','With A. Bharat Kumar, K. K. Patro, H. Sharma and P. Pławiak · chapters due 2026, Scopus indexed'],
 ['Elsevier · Academic Press · 2026','Cutting-edge Computational Intelligence in Healthcare with Convolution and Kronecker Convolution-based Approaches','A. J. Prakash, K. K. Patro, P. Plawiak · ISBN 9780443330827'],
 ['Bentham Science · Editing stage','Artificial Intelligence for Healthcare: Methods, Tools, and Case Studies','Co-editor, 2026–2027']]);
 const P=[
@@ -109,7 +110,7 @@ if(pic&&hero&&matchMedia('(hover:hover)').matches){hero.addEventListener('mousem
 tl('rol',[
 ['2027 – 2030','Editorial Board Member, International Journal of Applied Mathematics and Computer Science (AMCS)','University of Zielona Góra with De Gruyter Brill · indexed in SCIE and Scopus'],
 ['2026 – present','Associate Editor, IEEE Journal of Biomedical and Health Informatics','Artificial Intelligence section'],
-['Lead Guest Editor','IEEE J-BHI Special Issue','Multimodal Edge-AI for Real-Time Digital Twins in Personalized Healthcare'],
+['Lead Guest Editor','IEEE J-BHI Special Issue: Multimodal Edge-AI for Real-Time Digital Twins in Personalized Healthcare','With Prof. Mohamed Hammad, Dr. Hemant Sharma and Prof. Paweł Pławiak · submissions due 30 April 2027'],
 ['Guest Editor','IEEE J-BHI Special Issue','Role of AI and Explainable AI in Integrative Approaches for Healthcare Data Analysis'],
 ['Guest Editor','MDPI AI Special Issue','Intelligent Data-Driven Approaches for Next-Generation Medical Diagnosis and Healthcare Systems'],
 ['Dec 2024 – present','Editor-in-Chief, Frontiers in Biomedical Signal Processing','IECE'],
@@ -124,6 +125,8 @@ tl('aw',[
 ['2023','Best Paper Award, IEEE ICMACC-2022',''],
 ['2010, 2012, 2013','Qualified GATE','']]);
 tl('tk',[
+['2026','External Subject Matter Expert, faculty interview and selection','MIT World Peace University (MIT-WPU), Pune'],
+['Aug 2026','Invited speaker, online Faculty Development Programme','VVCOE'],
 ['Mar 2026','Ethics and Best Practices in Writing for High-Impact Journals','Employee Development Program, VIT Andhra Pradesh (online)'],
 ['Feb 2026','Artificial Intelligence: Fundamentals and Engineering Applications','Industry expert talk, Manipal University Jaipur (online)'],
 ['Jan 2026','AI-Driven Biomedical Signal Intelligence for Real-Time Smart Healthcare Systems','UGC-MMTTC Refresher Course, Shri Mata Vaishno Devi University, Katra'],

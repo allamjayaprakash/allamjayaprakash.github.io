@@ -109,4 +109,19 @@ if(matchMedia('(hover:hover)').matches)h.addEventListener('mouseenter',()=>{if(c
 g.push(h);groups.push(g)});
 intro();
 }
+
+// gallery carousel + lightbox
+const gt=$('gt');
+if(document.getElementById('gt')){const step=()=>gt.querySelector('.gi').offsetWidth+18;$('gp').addEventListener('click',()=>gt.scrollBy({left:-step(),behavior:'smooth'}));$('gn').addEventListener('click',()=>gt.scrollBy({left:step(),behavior:'smooth'}));
+gt.addEventListener('keydown',e=>{if(e.key=='ArrowRight')gt.scrollBy({left:step(),behavior:'smooth'});if(e.key=='ArrowLeft')gt.scrollBy({left:-step(),behavior:'smooth'})})}
+const lb=document.getElementById('lb')||(()=>{document.body.insertAdjacentHTML('beforeend','<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button id="lbx" aria-label="Close">✕</button><button id="lbp" aria-label="Previous">‹</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button id="lbn" aria-label="Next">›</button></div>');return $('lb')})();
+let LI=[],li=0;
+const lshow=()=>{const [src,t,d]=LI[li];$('lbi').src=src;$('lbi').alt=t;$('lbc').innerHTML=`<b>${esc(t)}</b>${esc(d||'')}`;$('lbp').style.visibility=$('lbn').style.visibility=LI.length>1?'visible':'hidden'};
+const lopen=(items,i)=>{LI=items;li=i;lshow();lb.hidden=false;document.body.style.overflow='hidden';$('lbx').focus()};
+const lclose=()=>{lb.hidden=true;document.body.style.overflow=''};
+$('lbx').addEventListener('click',lclose);lb.addEventListener('click',e=>{if(e.target==lb)lclose()});
+$('lbp').addEventListener('click',()=>{li=(li-1+LI.length)%LI.length;lshow()});$('lbn').addEventListener('click',()=>{li=(li+1)%LI.length;lshow()});
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key=='Escape')lclose();if(e.key=='ArrowRight')$('lbn').click();if(e.key=='ArrowLeft')$('lbp').click()});
+document.querySelectorAll('.gopen').forEach(b=>b.addEventListener('click',()=>lopen(window.GAL||[],+b.dataset.i)));
+const zs=[...document.querySelectorAll('.gzoom')];zs.forEach((b,i)=>b.addEventListener('click',()=>lopen(zs.map(z=>[z.dataset.src,z.dataset.cap,'']),i)));
 }
