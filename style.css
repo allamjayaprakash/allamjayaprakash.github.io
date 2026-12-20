@@ -457,3 +457,6 @@ section+section{border-top:1px solid #eef2f9}
 .gg.hide{display:none}
 #gf button em{font-style:normal;opacity:.7;margin-left:4px;font-weight:500}
 .gall{font-weight:700;color:#1a66d9;text-decoration:none}.gall:hover{text-decoration:underline}
+
+/* no underline on active menu item */
+nav .links a[aria-current],nav .links a[aria-current]:hover{box-shadow:none!important;border:0!important;text-decoration:none!important;color:#1a66d9!important;font-weight:600}
