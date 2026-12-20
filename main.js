@@ -113,6 +113,7 @@ tl('rol',[
 ['Lead Guest Editor','IEEE J-BHI Special Issue: Multimodal Edge-AI for Real-Time Digital Twins in Personalized Healthcare','With Prof. Mohamed Hammad, Dr. Hemant Sharma and Prof. Paweł Pławiak · submissions due 30 April 2027'],
 ['Guest Editor','IEEE J-BHI Special Issue','Role of AI and Explainable AI in Integrative Approaches for Healthcare Data Analysis'],
 ['Guest Editor','MDPI AI Special Issue','Intelligent Data-Driven Approaches for Next-Generation Medical Diagnosis and Healthcare Systems'],
+['Dec 2025','International Advisory Board Member, 3rd ICACII 2025','Anurag University, Hyderabad, with Springer · Welcome message and advisory board listing'],
 ['Dec 2024 – present','Editor-in-Chief, Frontiers in Biomedical Signal Processing','icck.org/fbsp','https://www.icck.org/fbsp'],
 ['Jan 2025 – present','Academic Editor, PLOS Computational Biology',''],
 ['Dec 2024 – present','Academic Editor, Journal of Computational Optimization and Reasoning',''],
