@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)||document.createElement('div');
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tl=(id,a)=>$(id).innerHTML=a.map(([t,b,s])=>`<li><time>${esc(t)}</time><div><b>${esc(b)}</b>${s?`<span>${esc(s)}</span>`:''}</div></li>`).join('');
+const tl=(id,a)=>$(id).innerHTML=a.map(([t,b,s,u])=>`<li><time>${esc(t)}</time><div><b>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(b)}</a>`:esc(b)}</b>${s?`<span>${esc(s)}</span>`:''}</div></li>`).join('');
 tl('exp',[
 ['Oct 2026 – present','Assistant Professor, Birla Institute of Technology Mesra','Department of Electronics and Communication Engineering, Ranchi'],
 ['Aug – Sep 2026','Assistant Professor, Adani University','Department of Information and Communication Technology, Ahmedabad'],
@@ -113,7 +113,7 @@ tl('rol',[
 ['Lead Guest Editor','IEEE J-BHI Special Issue: Multimodal Edge-AI for Real-Time Digital Twins in Personalized Healthcare','With Prof. Mohamed Hammad, Dr. Hemant Sharma and Prof. Paweł Pławiak · submissions due 30 April 2027'],
 ['Guest Editor','IEEE J-BHI Special Issue','Role of AI and Explainable AI in Integrative Approaches for Healthcare Data Analysis'],
 ['Guest Editor','MDPI AI Special Issue','Intelligent Data-Driven Approaches for Next-Generation Medical Diagnosis and Healthcare Systems'],
-['Dec 2024 – present','Editor-in-Chief, Frontiers in Biomedical Signal Processing','IECE'],
+['Dec 2024 – present','Editor-in-Chief, Frontiers in Biomedical Signal Processing','icck.org/fbsp','https://www.icck.org/fbsp'],
 ['Jan 2025 – present','Academic Editor, PLOS Computational Biology',''],
 ['Dec 2024 – present','Academic Editor, Journal of Computational Optimization and Reasoning',''],
 ['Sep 2025 – present','Founding Editorial Board Member, SmartHealth (LumoScience)',''],
