@@ -7,10 +7,8 @@ if(mb){const set=o=>{mb.setAttribute('aria-expanded',o);ov.hidden=!o;document.bo
 mb.addEventListener('click',()=>set(ov.hidden));addEventListener('keydown',e=>{if(e.key=='Escape')set(false)})}
 // page transitions
 const NAMES={'index.html':'Home','research.html':'Research','experience.html':'Experience','publications.html':'Publications','patents.html':'Patents & books','activities.html':'Editorial & talks','gallery.html':'Gallery','contact.html':'Contact'};
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target||a.hasAttribute('download'))return;const h=a.getAttribute('href');if(!/^[a-z-]+\.html(#.*)?$/.test(h))return;e.preventDefault();
-const pg=NAMES[h.split('#')[0]]||'';const o=document.createElement('div');o.className='ptov';o.innerHTML=`<div><small>Dr. Jaya Prakash Allam</small><b>${pg}</b><i></i></div>`;document.body.appendChild(o);
-try{sessionStorage.setItem('pt','1')}catch(_){}setTimeout(()=>location.href=a.href,520)});
-addEventListener('pageshow',e=>{if(e.persisted)document.querySelectorAll('.ptov').forEach(o=>o.remove())});
+
+
 // pressed-button groups
 const group=(box,fn)=>{if(!box)return;const bs=[...box.querySelectorAll('button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x==b));fn(b)}))};
 // research: related papers

@@ -508,16 +508,6 @@ nav .links{display:flex!important;flex-wrap:wrap;justify-content:flex-end;gap:6p
 .qb{font-style:normal;font-size:11px;font-weight:700;color:#fff;padding:2px 7px;border-radius:6px;vertical-align:2px;margin-left:4px}
 .cc.addr b{font-size:15.5px;line-height:1.5;font-weight:600}.cc.addr:hover{background:#fff!important;color:#0b2a66!important;transform:none}.cc.addr:hover small{color:#5d6b88!important}
 
-/* page transition */
-.ptov{position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,#0b3a8f,#1a66d9);display:grid;place-items:center;animation:ptin .5s cubic-bezier(.7,0,.3,1) both;color:#fff;text-align:center}
-.ptov small{display:block;font-size:14px;letter-spacing:.04em;opacity:.8;margin-bottom:6px}
-.ptov b{font:700 clamp(30px,5vw,52px)/1.1 "Source Serif 4",Georgia,serif;display:block;animation:up .45s .12s ease-out both}
-.ptov i{display:block;height:3px;width:0;margin:14px auto 0;background:#9fd3ff;border-radius:2px;animation:bar .45s .1s ease-out forwards}
-@keyframes ptin{from{clip-path:circle(0% at 50% 100%)}to{clip-path:circle(150% at 50% 100%)}}
-@keyframes bar{to{width:120px}}
-html.pt-in body::after{content:"Dr. Jaya Prakash Allam";position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:linear-gradient(135deg,#0b3a8f,#1a66d9);color:#fff;font:700 clamp(24px,4vw,40px) "Source Serif 4",Georgia,serif;animation:ptout .7s .05s cubic-bezier(.7,0,.3,1) forwards;pointer-events:none}
-@keyframes ptout{to{clip-path:circle(0% at 50% 0%);opacity:.6}}
-html.pt-in body{animation:none}
 /* journey */
 .jwrap{position:relative;margin-top:30px}
 .jline{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#dde6f5;border-radius:2px}
@@ -537,3 +527,14 @@ html.pt-in body{animation:none}
 .jc time{font-size:13px;font-weight:700;color:#1a66d9}.jc h3{font-size:21px;margin:4px 0 6px}.jc p{margin:0 0 8px;color:#33415c;font-size:15px}.jc span{font-size:13px;font-weight:600;color:#0b3a8f;background:#e8f1ff;padding:3px 10px;border-radius:99px}
 @media(max-width:760px){.jline{left:22px}.js,.js.l,.js.r{width:auto;margin:0;padding:0 0 26px 62px;text-align:left}.js.l .jd,.js.r .jd{left:0;right:auto}.js.l .jc,.js.r .jc{transform:translateY(30px)}.js.in .jc{transform:none}}
 .jc span{display:inline-block;line-height:1.4}
+
+/* subtle page transition: menu stays, content fades and slides */
+@view-transition{navigation:auto}
+nav{view-transition-name:site-nav}
+::view-transition-group(site-nav){animation:none}
+::view-transition-old(root){animation:.22s ease-in both vt-out}
+::view-transition-new(root){animation:.38s cubic-bezier(.2,.8,.2,1) both vt-in}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+body{animation:none!important}
