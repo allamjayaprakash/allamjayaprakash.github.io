@@ -506,3 +506,4 @@ nav .links{display:flex!important;flex-wrap:wrap;justify-content:flex-end;gap:6p
 .qlist{margin:16px 0 0;padding:16px 16px 16px 2.2em;background:#fff;border:1px solid #e1e8f4;border-radius:16px;animation:up .4s ease-out both}
 .qlist li{padding:5px 0;font-size:14.5px}.qlist li span{display:block;color:#4a5878;font-size:13px}
 .qb{font-style:normal;font-size:11px;font-weight:700;color:#fff;padding:2px 7px;border-radius:6px;vertical-align:2px;margin-left:4px}
+.cc.addr b{font-size:15.5px;line-height:1.5;font-weight:600}.cc.addr:hover{background:#fff!important;color:#0b2a66!important;transform:none}.cc.addr:hover small{color:#5d6b88!important}
