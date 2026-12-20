@@ -469,3 +469,16 @@ nav .wrap{height:auto!important;min-height:60px;padding-block:10px!important;gap
 nav b{font-size:17px}
 nav .links{display:flex!important;flex-wrap:wrap;justify-content:flex-end;gap:6px 16px;overflow:visible!important;font-size:14.5px}
 #mb{display:none!important}}
+
+.nl{list-style:none;margin:0;padding:0;border-left:2px solid #cfdcf5}
+.nl li{position:relative;padding:0 0 18px 22px}
+.nl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #1a66d9}
+.nl li:first-child::before{background:#1a66d9;box-shadow:0 0 0 5px rgba(26,102,217,.18)}
+.nl time{display:block;font-size:13px;font-weight:700;color:#1a66d9}
+.nl a{color:#14284f;text-decoration:none;font-weight:500}.nl a:hover{color:#1a66d9;text-decoration:underline}
+.nl li.more{display:none}.nl.open li.more{display:block;animation:up .4s ease-out both}
+.pj{background:#f7f9fd;border:1px solid #e1e8f4;border-radius:18px;padding:22px;margin-bottom:16px;transition:transform .25s,box-shadow .25s}
+.pj:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(11,42,102,.1)}
+.pt{font-size:13px;font-weight:700;color:#1a66d9}.pj h3{font-size:21px;margin:6px 0 8px}.pj p{margin:0 0 12px;color:#33415c}
+.pm{display:flex;flex-wrap:wrap;gap:8px}.pm span{font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;background:#e8f1ff;color:#0b3a8f}
+.cta a[download]{background:#fff!important;color:#0b2a66!important;border:1.5px solid #cfdaf0!important}

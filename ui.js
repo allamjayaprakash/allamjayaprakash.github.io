@@ -127,4 +127,7 @@ document.querySelectorAll('.gzoom').forEach(b=>b.addEventListener('click',()=>{c
 
 // gallery page filter
 group($('gf'),b=>{const c=b.dataset.c;document.querySelectorAll('#gg .gg').forEach(g=>g.classList.toggle('hide',c!='all'&&g.dataset.c!=c))});
+
+// news show more
+const nlm=$('nlm');if(document.getElementById('nlm'))nlm.addEventListener('click',()=>{const o=$('nl').classList.toggle('open');nlm.setAttribute('aria-expanded',o);nlm.textContent=o?'Show less ↑':'Show all news ('+$('nl').children.length+') ↓'});
 }
