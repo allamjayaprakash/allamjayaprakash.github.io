@@ -130,7 +130,7 @@ tl('tk',[
 ['Mar 2026','Ethics and Best Practices in Writing for High-Impact Journals','Employee Development Program, VIT Andhra Pradesh (online)'],
 ['Feb 2026','Artificial Intelligence: Fundamentals and Engineering Applications','Industry expert talk, Manipal University Jaipur (online)'],
 ['Jan 2026','AI-Driven Biomedical Signal Intelligence for Real-Time Smart Healthcare Systems','UGC-MMTTC Refresher Course, Shri Mata Vaishno Devi University, Katra'],
-['Dec 2025','AI and IoT for Next Generation Smart Healthcare Systems (AINGS-2025)','Faculty Development Program, Aditya Institute of Technology and Management, Tekkali'],
+['15–20 Dec 2025','Resource person: One-Week Online FDP on AI and IoT for Next Generation Smart Healthcare Systems (AINGS-2025)','Aditya Institute of Technology and Management (AITAM), Tekkali · with speakers from NIT Rourkela, IIT Kharagpur, NIT Trichy and DRDO'],
 ['Nov 2025','Future Intelligent Network Toward 6G: 5G and Beyond with SDR and Machine Learning','ATAL FDP, NIT Rourkela'],
 ['Feb 2025','Keynote: Next Gen Communications — Fundamentals and Future Perspective','ATAL Academy FDP, Tirumala Engineering College'],
 ['Jan 2025','Distributed Energy Resources: Transforming Grids with Renewable Technologies','Online workshop, NIT Jamshedpur'],
