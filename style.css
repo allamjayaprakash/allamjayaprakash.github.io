@@ -538,3 +538,6 @@ nav{view-transition-name:site-nav}
 @keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 body{animation:none!important}
+
+.plink{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:#1a66d9;text-decoration:none}
+.plink:hover{text-decoration:underline}
