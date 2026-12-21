@@ -545,7 +545,7 @@ body{animation:none!important}
 .stats div{position:relative;overflow:hidden}
 .stats div::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
 .stats div.in::after{animation:shine 1.2s ease .15s 1}
-.stats div.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.stats div.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes shine{to{transform:translateX(120%)}}
 @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.stats div::after{display:none}}
