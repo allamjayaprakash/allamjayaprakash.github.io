@@ -140,3 +140,21 @@ const upd=()=>{const r=jr.querySelector('.jline').getBoundingClientRect(),vh=inn
 addEventListener('scroll',upd,{passive:true});upd();
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)steps.forEach(s=>s.classList.add('in'))}
 }
+// home page excitement: count-up stats and sweep shine when they come into view
+(function(){
+  const cards=[...document.querySelectorAll('.stats > div')];
+  if(!cards.length||!('IntersectionObserver' in window)) return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run=(card)=>{
+    card.classList.add('in');
+    const b=card.querySelector('b'), target=parseInt(b.textContent,10);
+    if(isNaN(target)||reduce) return;
+    const t0=performance.now(), dur=1600;
+    const step=t=>{const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+      b.textContent=Math.round(target*e).toLocaleString('en-IN');
+      if(k<1) requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  };
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{threshold:.5});
+  cards.forEach((c,i)=>{c.style.transitionDelay=(i*.12)+'s';io.observe(c)});
+})();
