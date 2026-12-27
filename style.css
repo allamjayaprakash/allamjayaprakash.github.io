@@ -577,3 +577,14 @@ body{animation:none!important}
 .rcard b{display:block;margin:6px 0;font-size:16px;line-height:1.35}
 .rcard span{font-size:13px;color:#4a5b7a}
 @media (max-width:900px){.rgrid{grid-template-columns:1fr}}
+/* home: editorial, talks & awards preview */
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.qcol{background:var(--card);border:1.5px solid #cfdcf5;border-radius:18px;padding:22px 22px 18px;box-shadow:0 14px 34px rgba(11,21,48,.08)}
+.qcol h3{margin:0 0 12px;font-size:18px;color:#0b2a66}
+.qcol ul{list-style:none;margin:0 0 14px;padding:0}
+.qcol li{padding:10px 0;border-bottom:1px solid #e3eaf8;font-size:14.5px;line-height:1.45;color:#14284f}
+.qcol li:last-child{border-bottom:0}
+.qcol time{display:block;font-size:12px;font-weight:700;color:#1a66d9;text-transform:uppercase;letter-spacing:.4px}
+.qcol>a{font-weight:700;color:#c8102e;text-decoration:none;font-size:14px}
+.qcol>a:hover{text-decoration:underline}
+@media (max-width:900px){.qgrid{grid-template-columns:1fr}}
