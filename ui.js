@@ -147,3 +147,9 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches)steps.forEach(s=>s.clas
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.5});
   cards.forEach((c,i)=>{c.style.transitionDelay=(i*.12)+'s';io.observe(c)});
 })();
+// notice board: duplicate items so the scroll loops seamlessly
+(function(){
+  const t=document.getElementById('nbtrack'); if(!t) return;
+  t.innerHTML+=t.innerHTML;
+  const h=t.scrollHeight/2; t.style.setProperty('--nbdur',Math.max(12,h/40)+'s');
+})();
