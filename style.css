@@ -566,3 +566,4 @@ body{animation:none!important}
 .nbi i{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:700;color:#c8102e}
 @media (max-width:820px){.lgrid{grid-template-columns:1fr}.nb{position:static}.nbv{height:320px}}
 @media (prefers-reduced-motion:reduce){.nbt-track{animation:none}.nbv{overflow:auto;mask-image:none}}
+.news .wrap{display:block}
