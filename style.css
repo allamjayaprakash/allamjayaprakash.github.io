@@ -285,7 +285,7 @@ section h2::after{transform-origin:left;transition:transform .9s .2s cubic-bezie
 .fbox a{position:relative;display:inline-flex;min-height:46px;align-items:center;padding:0 22px;border-radius:99px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
 .fnew{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--red);color:#fff;font-size:13px;font-weight:700;animation:pl 2.4s infinite}
 .news{padding:28px 0 0}
-.news a{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:18px 22px;border-radius:18px;background:var(--card);border:1.5px solid var(--red);text-decoration:none;transition:transform .25s,box-shadow .25s}
+.news a{display:flex;flex-wrap:wrap;width:100%;box-sizing:border-box;align-items:center;gap:10px 16px;padding:18px 22px;border-radius:18px;background:var(--card);border:1.5px solid var(--red);text-decoration:none;transition:transform .25s,box-shadow .25s}
 .news a:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(26,102,217,.18)}
 .news b{flex:1 1 300px;font-weight:600}.news i{font-style:normal;color:var(--red);font-weight:700}
 
